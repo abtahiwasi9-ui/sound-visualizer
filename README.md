@@ -2,9 +2,15 @@
 
 Three LEDs that react to music in real time. My first electronics project: before this I had never soldered, used a breadboard or programmed an ESP32. Built September to October 2026.
 
-[![The LEDs reacting to my voice, then to music](photos/demo.gif)](video/sound-visualizer-demo.mp4)
+![The LEDs reacting to my voice, then to music](photos/demo.gif)
 
-**[Watch the full video with sound (21 seconds)](video/sound-visualizer-demo.mp4)**
+**Full video with sound (21 seconds):**
+
+
+
+https://github.com/user-attachments/assets/60eddc1f-a63d-4d72-bcec-b6468ba80176
+
+
 
 The steady red light is the ESP32's power light. The three modules on the breadboard are the ones that react.
 
