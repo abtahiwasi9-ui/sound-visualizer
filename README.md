@@ -1,16 +1,26 @@
-# Sound-reactive LED visualizer
+# Learning microcontrollers with a sound-reactive LED build
 
-Three LEDs that react to music in real time. My first electronics project: before this I had never soldered, used a breadboard or programmed an ESP32. Built September to October 2026.
+This is the project I used to teach myself the basics of electronics: microcontrollers, modules, breadboards and wiring. I started with no experience in any of them. I picked something I'd want to see working, LEDs that react to music, and learned each part as I needed it. Built September to October 2026.
 
 ![The LEDs reacting to my voice, then to music](photos/demo.gif)
 
 **Full video with sound (21 seconds):**
 
-
-
 https://github.com/user-attachments/assets/60eddc1f-a63d-4d72-bcec-b6468ba80176
 
+## What I learned
 
+**Microcontrollers.** How to program an ESP32 from the Arduino IDE: installing the USB driver, uploading code, reading a sensor on an analog pin, controlling LEDs from a digital pin, and using the Serial Monitor to see what the board is reading.
+
+**Modules.** How to read the pin labels on a small board and work out what each one needs. The mic runs on 3.3V and sends out a changing voltage. The LEDs run on 5V and pass data from one to the next, so one ESP32 pin controls all three.
+
+**Breadboards.** Which holes are connected inside the board, why each pin of a module needs its own row, and how to use the power rails to share 5V and ground.
+
+**Wiring.** How to give every part power, a shared ground and a signal, and how to check the wiring before plugging it in.
+
+I also learned to solder, and to use a multimeter after I burned out a part. [My mistakes](#mistakes-that-taught-me-the-most) taught me the most.
+
+## The build
 
 The steady red light is the ESP32's power light. The three modules on the breadboard are the ones that react.
 
@@ -51,21 +61,21 @@ On video the orange looks yellow and the blue looks almost white, because the LE
 
 ![The finished build](photos/01-finished-build.jpg)
 
-## What went wrong
+## Mistakes that taught me the most
 
-**My first wiring shorted every mic pin together.** The holes in each breadboard row are connected, and I had put all five mic pins in the same row. The LED module had the same problem.
+**My first wiring shorted every mic pin together.** The holes in each breadboard row are connected, and I had put all five mic pins in the same row. The LED module had the same problem. That is how I learned what a breadboard row does.
 
 | First wiring | First time soldering |
 |---|---|
 | ![First wiring, with all the mic pins in one row](photos/02-first-wiring.jpg) | ![My first solder joints](photos/03-first-soldering.jpg) |
 
-**I burned out a microphone.** My first mic, a MAX9814, was stuck at its highest reading. I ran a wire from its gain pin to ground to make it less sensitive, and then I smelled smoke. I unplugged it, let it cool and tested each part on its own. The ESP32 and the LED still worked, but the mic only read zeros. I never confirmed the exact cause.
+**I burned out a microphone.** My first mic, a MAX9814, was stuck at its highest reading. I ran a wire from its gain pin to ground to make it less sensitive, and then I smelled smoke. I unplugged it, let it cool and tested each part on its own. The ESP32 and the LED still worked, but the mic only read zeros. I never confirmed the exact cause. The lesson: check for shorts before plugging anything in.
 
 **A new mic had a short, and a multimeter caught it.** I bought a multimeter and learned to use it before powering the replacements. One of the mics I had just soldered read 5 ohms between power and ground, while the good ones read about 160. I never plugged that one in.
 
-**The code was reading the wrong pin.** For a long time the readings were random and changed when I touched the board. The mic was on GPIO39, but the code was reading GPIO34, which had nothing connected to it.
+**The code was reading the wrong pin.** For a long time the readings were random and changed when I touched the board. The mic was on GPIO39, but the code was reading GPIO34, which had nothing connected to it. The lesson: check the pin numbers in the code against the actual wires.
 
-**None of the LEDs lit up when I added two more.** I hadn't connected power to the first one.
+**None of the LEDs lit up when I added two more.** I hadn't connected power to the first one. The lesson: check power first.
 
 ![Wiring the three LEDs](photos/04-wiring-three-leds.jpg)
 
@@ -76,4 +86,6 @@ On video the orange looks yellow and the blue looks almost white, because the LE
 3. Select your ESP32 board and port, then upload.
 4. Open the Serial Monitor at 115200 to see the live reading and the average. If the lights are too sensitive or not sensitive enough, change the 100, 200 and 300 in the code.
 
-I learned the wiring and wrote the code with help from Claude, an AI assistant.
+I used Claude, an AI assistant, to help me learn the wiring and write the code.
+
+After this I built a [mini drone from scratch](https://github.com/abtahiwasi9-ui/mini-drone).
